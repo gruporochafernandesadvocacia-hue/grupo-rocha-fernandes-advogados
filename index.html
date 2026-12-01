@@ -216,6 +216,14 @@ footer .nota{margin-top:26px;padding-top:20px;border-top:1px solid rgba(231,224,
  .rota .fio path{stroke-dashoffset:0}
 }
 </style>
+<!-- Tag do Google Ads (AW-17342522557): mede o clique no WhatsApp e no telefone de quem vem do anúncio -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17342522557"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag("js", new Date());
+gtag("config", "AW-17342522557");
+</script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir direto para o conteúdo</a>
@@ -506,6 +514,79 @@ footer .nota{margin-top:26px;padding-top:20px;border-top:1px solid rgba(231,224,
     });
   }, {threshold:0.12, rootMargin:"0px 0px -60px 0px"});
   alvos.forEach(function(e){ olho.observe(e); });
+})();
+</script>
+
+<script>
+/* Contato pelo WhatsApp e telefone: mensagem pronta por área e medição no Google Ads. */
+(function(){
+  "use strict";
+  var CONTA = "AW-17342522557";
+  var ROTULO_WHATSAPP = "HlS5CImsnMMdEL3Jx81A";
+  var ROTULO_LIGACAO = "wwsVCIysnMMdEL3Jx81A";
+  var NUMERO = "5511920048151";
+
+  // Grupo de anúncios do Google Ads (?ag={adgroupid} no fim do link) para a área do site.
+  var GRUPOS = {
+    "202336229733": "criminal",
+    "203918763273": "familia",
+    "202759398855": "imobiliario",
+    "202759400615": "agrario",
+    "207599112652": "agronegocio",
+    "202759405375": "empresarial",
+    "202759407095": "construtoras",
+    "201800032985": "patrimonial"
+  };
+  var AREAS = {
+    criminal:     {titulo: "Advogado criminalista 24 horas",            caso: "um caso criminal"},
+    familia:      {titulo: "Advogados de família e sucessões",          caso: "um caso de família"},
+    imobiliario:  {titulo: "Advogados de direito imobiliário",          caso: "um caso imobiliário"},
+    agrario:      {titulo: "Advogados em dívida rural",                 caso: "uma dívida rural"},
+    agronegocio:  {titulo: "Advocacia para o agronegócio",              caso: "uma questão do agronegócio"},
+    empresarial:  {titulo: "Advocacia empresarial e societária",        caso: "uma questão da empresa"},
+    construtoras: {titulo: "Advocacia imobiliária para empresas",       caso: "uma questão imobiliária da empresa"},
+    patrimonial:  {titulo: "Proteção patrimonial e holdings",           caso: "proteção patrimonial"}
+  };
+
+  // Quem chegou pelo anúncio (gclid ou ag no link) diz isso na mensagem, para a equipe contar.
+  var area = null;
+  var doAnuncio = false;
+  try {
+    var q = new URLSearchParams(location.search);
+    area = q.get("area") || GRUPOS[q.get("ag")] || sessionStorage.getItem("grf-area");
+    if (area && AREAS[area]) { sessionStorage.setItem("grf-area", area); } else { area = null; }
+    if (q.get("gclid") || q.get("ag")) { sessionStorage.setItem("grf-anuncio", "1"); }
+    doAnuncio = sessionStorage.getItem("grf-anuncio") === "1";
+  } catch (e) { area = null; }
+
+  function mensagem(urgente){
+    var inicio = doAnuncio ? "Olá, vi o anúncio do Grupo Rocha Fernandes" : "Olá, vim pelo site do Grupo Rocha Fernandes";
+    if (urgente) { return inicio + " e preciso de atendimento urgente."; }
+    if (area) { return inicio + " e preciso de ajuda com " + AREAS[area].caso + "."; }
+    return inicio + " e quero falar sobre um caso.";
+  }
+
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){
+    var urgente = !!a.closest(".plantao");
+    a.href = "https://wa.me/" + NUMERO + "?text=" + encodeURIComponent(mensagem(urgente));
+  });
+
+  if (area) {
+    var linha = document.querySelector(".hero h1 span");
+    if (linha) { linha.textContent = AREAS[area].titulo; }
+  }
+
+  function medir(rotulo){
+    if (typeof window.gtag !== "function") { return; }
+    window.gtag("event", "conversion", {send_to: CONTA + "/" + rotulo, value: 1.0, currency: "BRL", transport_type: "beacon"});
+  }
+  document.addEventListener("click", function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest("a") : null;
+    if (!a) { return; }
+    var destino = a.getAttribute("href") || "";
+    if (destino.indexOf("https://wa.me/") === 0) { medir(ROTULO_WHATSAPP); }
+    else if (destino.indexOf("tel:") === 0) { medir(ROTULO_LIGACAO); }
+  });
 })();
 </script>
 
