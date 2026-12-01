@@ -585,12 +585,17 @@ gtag("config", "G-EE6GTT9Z0K");
     if (typeof window.gtag !== "function") { return; }
     window.gtag("event", "conversion", {send_to: CONTA + "/" + rotulo, value: 1.0, currency: "BRL", transport_type: "beacon"});
   }
+  function evento(nome){
+    if (typeof window.gtag !== "function") { return; }
+    window.gtag("event", nome, {send_to: "G-EE6GTT9Z0K", area: area || "geral", do_anuncio: doAnuncio ? "sim" : "nao", transport_type: "beacon"});
+  }
   document.addEventListener("click", function(ev){
     var a = ev.target && ev.target.closest ? ev.target.closest("a") : null;
     if (!a) { return; }
     var destino = a.getAttribute("href") || "";
-    if (destino.indexOf("https://wa.me/") === 0) { medir(ROTULO_WHATSAPP); }
-    else if (destino.indexOf("tel:") === 0) { medir(ROTULO_LIGACAO); }
+    // No Analytics, o contato aparece como evento "contato_whatsapp" ou "contato_telefone", com a área.
+    if (destino.indexOf("https://wa.me/") === 0) { medir(ROTULO_WHATSAPP); evento("contato_whatsapp"); }
+    else if (destino.indexOf("tel:") === 0) { medir(ROTULO_LIGACAO); evento("contato_telefone"); }
   });
 })();
 </script>
