@@ -180,16 +180,26 @@ footer .container{display:grid;grid-template-columns:1.2fr 1fr;gap:28px}
 footer strong{color:var(--texto-claro);font-family:var(--display);font-weight:400;letter-spacing:.05em}
 footer .nota{margin-top:26px;padding-top:20px;border-top:1px solid rgba(231,224,211,.14);font-size:.8rem;line-height:1.6;grid-column:1/-1}
 
-.barra-celular{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;background:rgba(18,16,13,.96);border-top:1px solid rgba(194,155,74,.4);padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s ease}
+/* WhatsApp sempre à mão: ícone conhecido, barra fixa no celular e botão flutuante no computador */
+.ico-wa{width:1.25em;height:1.25em;vertical-align:-.25em;margin-right:.45em}
+.barra-celular{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;background:rgba(18,16,13,.97);border-top:1px solid rgba(194,155,74,.4);padding:9px 12px calc(9px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s ease}
 .barra-celular.visivel{transform:none}
-.barra-celular a{display:block;text-align:center;background:var(--ouro);color:#17130C;text-decoration:none;font-family:var(--display);padding:13px;letter-spacing:.04em}
+.barra-celular a{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;font-family:var(--display);font-size:1.15rem;font-weight:600;text-shadow:0 1px 1px rgba(0,0,0,.25);padding:13px 10px;letter-spacing:.03em;border-radius:6px}
+.barra-celular small{display:block;font-family:"Lora",Georgia,serif;font-size:.74rem;letter-spacing:0;opacity:.9;margin-top:2px}
+.wa-flutuante{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:10px;background:#25D366;color:#fff;text-decoration:none;font-family:var(--display);font-size:1.05rem;text-shadow:0 1px 1px rgba(0,0,0,.25);letter-spacing:.03em;padding:14px 20px;border-radius:40px;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s}
+.wa-flutuante:hover{transform:translateY(-2px)}
+.wa-flutuante .ico-wa{width:1.5em;height:1.5em;margin:0}
+.hero .acoes .botao:first-child{background:#25D366;border-color:#25D366;color:#fff;font-weight:600;text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.hero .acoes .botao:first-child:hover{background:#1EBE5A}
 
 @media(max-width:860px){
  .sobre,.equipe,.onde .grade,.duplas{grid-template-columns:1fr;gap:34px}
  .indice{grid-template-columns:1fr}
  .destaques{grid-template-columns:1fr 1fr}
- .hero{padding:130px 0 70px}
+ .hero{padding:118px 0 56px}
  .barra-celular{display:block}
+ .wa-flutuante{display:none}
+ body{padding-bottom:84px}
  .secao{padding:64px 0}
  .rota{display:block;padding-left:0}
  .rota .fio{display:none}
@@ -203,6 +213,9 @@ footer .nota{margin-top:26px;padding-top:20px;border-top:1px solid rgba(231,224,
  .marcas li{grid-template-columns:34px 1fr}
  .acoes{gap:10px}
  .acoes .botao{width:100%;text-align:center}
+ .hero p{display:none}
+ .hero .linha{margin:18px 0 22px}
+ .acoes .botao:first-child{font-size:1.12rem;padding:17px 20px}
  .cabeca .marca{font-size:.84rem;gap:9px}
  .cabeca .marca img{height:30px}
  .cabeca .tel{font-size:.8rem}
@@ -281,7 +294,7 @@ gtag("config", "G-EE6GTT9Z0K");
         <div class="linha" aria-hidden="true"></div>
         <p class="surge d1">Atuação jurídica estratégica em casos complexos nas áreas criminal, familiar, empresarial, agrária, imobiliária e patrimonial, com rigor técnico, sigilo profissional e atendimento personalizado.</p>
         <div class="acoes surge d2">
-          <a class="botao" href="https://wa.me/5511920048151" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="botao" href="https://wa.me/5511920048151" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Falar agora no WhatsApp</a>
           <a class="botao vazio" href="#areas">Ver áreas de atuação</a>
         </div>
       </div>
@@ -490,8 +503,9 @@ gtag("config", "G-EE6GTT9Z0K");
 </footer>
 
 <div class="barra-celular" id="barra-celular">
-  <a href="https://wa.me/5511920048151" target="_blank" rel="noopener">Falar no WhatsApp · (11) 92004-8151</a>
+  <a href="https://wa.me/5511920048151" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Chamar no WhatsApp<small>Resposta rápida, 24 horas</small></a>
 </div>
+<a class="wa-flutuante" href="https://wa.me/5511920048151" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Chamar no WhatsApp</span></a>
 
 <script>
 (function(){
@@ -501,7 +515,7 @@ gtag("config", "G-EE6GTT9Z0K");
   function aoRolar(){
     var y = window.scrollY || window.pageYOffset;
     document.getElementById("cabeca").classList.toggle("compacta", y > 40);
-    document.getElementById("barra-celular").classList.toggle("visivel", y > 520);
+    document.getElementById("barra-celular").classList.add("visivel");
   }
   window.addEventListener("scroll", aoRolar, {passive:true});
   aoRolar();
